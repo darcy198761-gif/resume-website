@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 | 产品经理</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981',
+                        secondary: '#059669',
+                        accent: '#34D399',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'system-ui', 'sans-serif'],
+                    },
+                    lineHeight: {
+                        'relaxed': '1.7',
+                        'loose': '2',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 20px -10px rgba(59, 130, 246, 0.25);
+            }
+            .skill-bar {
+                transition: width 1.5s ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-dark">个人简历</span>
+            </div>
+            <!-- 桌面端导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="font-medium text-dark hover:text-primary transition-colors">个人信息</a>
+                <a href="#experience" class="font-medium text-dark hover:text-primary transition-colors">工作经历</a>
+                <a href="#contact" class="font-medium text-dark hover:text-primary transition-colors">联系方式</a>
+            </div>
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-dark text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#about" class="font-medium text-dark hover:text-primary transition-colors py-2">个人信息</a>
+                <a href="#experience" class="font-medium text-dark hover:text-primary transition-colors py-2">工作经历</a>
+                <a href="#contact" class="font-medium text-dark hover:text-primary transition-colors py-2">联系方式</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 个人信息区域 -->
+    <section id="about" class="pt-32 pb-20 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight text-dark mb-4">
+                    张明
+                </h1>
+                <p class="text-[clamp(1.2rem,3vw,1.8rem)] text-primary font-semibold mb-6">
+                    AI产品经理 | 人工智能领域专家
+                </p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary to-accent rounded-2xl blur-lg opacity-20"></div>
+                        <div class="relative w-64 h-64 mx-auto">
+                            <img src="https://picsum.photos/id/1012/400/400" alt="个人头像" class="w-full h-full object-cover rounded-xl shadow-xl">
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 space-y-8">
+                    <p class="text-xl text-gray-600 max-w-2xl leading-relaxed">
+                        拥有5年AI产品经理经验，专注于智能助手、机器学习平台和AI驱动的企业解决方案。擅长将复杂的技术概念转化为用户友好的产品，通过数据分析和用户洞察打造创新的AI产品体验。
+                    </p>
+                    <p class="text-lg text-gray-600 max-w-2xl leading-relaxed">
+                        核心优势：AI技术与产品思维的深度融合，丰富的跨团队协作经验，以及对用户需求的敏锐洞察力。致力于通过人工智能技术解决实际业务问题，创造真正的用户价值。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all">
+                            联系我 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#experience" class="px-6 py-3 bg-white text-primary border border-primary font-medium rounded-lg hover:bg-gray-50 transition-all">
+                            查看项目案例
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                        <div class="text-center bg-light p-4 rounded-xl shadow-sm">
+                            <p class="text-2xl font-bold text-primary">5+</p>
+                            <p class="text-gray-600">AI产品经验</p>
+                        </div>
+                        <div class="text-center bg-light p-4 rounded-xl shadow-sm">
+                            <p class="text-2xl font-bold text-primary">15+</p>
+                            <p class="text-gray-600">AI项目</p>
+                        </div>
+                        <div class="text-center bg-light p-4 rounded-xl shadow-sm">
+                            <p class="text-2xl font-bold text-primary">8+</p>
+                            <p class="text-gray-600">行业客户</p>
+                        </div>
+                        <div class="text-center bg-light p-4 rounded-xl shadow-sm">
+                            <p class="text-2xl font-bold text-primary">3+</p>
+                            <p class="text-gray-600">AI产品发布</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工作经历区域 -->
+    <section id="experience" class="py-20 px-4 bg-light">
+        <div class="container mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-dark mb-4">AI产品案例</h2>
+                <p class="text-gray-600 text-lg">创新项目与成功实践</p>
+            </div>
+            <div class="space-y-12">
+                <!-- 工作经历 1 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="md:w-1/4">
+                        <div class="sticky top-24">
+                            <span class="inline-block px-4 py-2 bg-primary/10 text-primary font-medium rounded-lg mb-4">2022 - 至今</span>
+                            <h3 class="text-xl font-bold text-dark mb-2">AI产品负责人</h3>
+                            <p class="text-gray-600">科技创新公司</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 bg-white p-8 rounded-xl shadow-md border-l-4 border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
+                        <div class="mb-6 overflow-hidden rounded-lg">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20customer%20service%20chatbot%20interface%20with%20green%20theme%2C%20professional%20design%2C%20modern%20UI&image_size=landscape_16_9" alt="智能客服助手产品" class="w-full h-48 object-cover">
+                        </div>
+                        <h4 class="text-lg font-bold text-dark mb-4">智能客服助手产品</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            主导开发了基于大语言模型的智能客服助手，为企业提供24/7全天候客户服务解决方案。
+                        </p>
+                        <h5 class="font-semibold text-dark mb-3">主要成就：</h5>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">1</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">通过集成GPT-4和行业知识库，实现了<span class="text-primary font-semibold">95%以上的问题准确率，客户满意度提升40%</span></p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">2</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">设计了多渠道集成方案，支持网站、APP、微信等多个平台，覆盖用户触点</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">3</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">建立了AI模型持续优化机制，通过用户反馈和对话数据不断提升系统性能</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">4</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">成功为<span class="text-primary font-semibold">10+企业客户部署，平均降低客服成本60%，提高响应速度80%</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- 工作经历 2 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="md:w-1/4">
+                        <div class="sticky top-24">
+                            <span class="inline-block px-4 py-2 bg-secondary/10 text-secondary font-medium rounded-lg mb-4">2019 - 2022</span>
+                            <h3 class="text-xl font-bold text-dark mb-2">AI产品经理</h3>
+                            <p class="text-gray-600">人工智能创业公司</p>
+                        </div>
+                    </div>
+                    <div class="md:w-3/4 bg-white p-8 rounded-xl shadow-md border-l-4 border-secondary transition-all duration-300 hover:shadow-lg hover:-translate-y-2">
+                        <div class="mb-6 overflow-hidden rounded-lg">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=AI%20data%20analytics%20dashboard%20with%20green%20theme%2C%20data%20visualization%2C%20professional%20design%2C%20modern%20UI&image_size=landscape_16_9" alt="AI驱动的数据分析平台" class="w-full h-48 object-cover">
+                        </div>
+                        <h4 class="text-lg font-bold text-dark mb-4">AI驱动的数据分析平台</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            设计并推出了面向企业的AI数据分析平台，帮助非技术用户快速从数据中获取洞察。
+                        </p>
+                        <h5 class="font-semibold text-dark mb-3">主要成就：</h5>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">1</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">开发了自然语言查询功能，用户可以用日常语言提问并获得数据可视化回答</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">2</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">集成机器学习算法，实现了异常检测和预测分析功能，帮助企业提前识别业务风险</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">3</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">设计了直观的拖拽式界面，降低了数据分析的技术门槛，<span class="text-secondary font-semibold">用户增长超过200%</span></p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <span class="text-white text-xs font-bold">4</span>
+                                </div>
+                                <p class="text-gray-600 leading-relaxed">与销售团队合作，<span class="text-secondary font-semibold">成功签约50+中小企业客户，成为公司核心收入来源</span></p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 联系方式区域 -->
+    <section id="contact" class="py-20 px-4 bg-light">
+        <div class="container mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-dark mb-4">联系我</h2>
+                <p class="text-gray-600 text-lg">如果您对AI产品开发有兴趣，或者有合作机会，欢迎随时联系我</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 联系信息 -->
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold text-dark mb-6">联系信息</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-envelope text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark mb-1">邮箱</h4>
+                                    <p class="text-gray-600">zhangming@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-phone text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark mb-1">电话</h4>
+                                    <p class="text-gray-600">+86 138 0013 8000</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <i class="fa fa-map-marker text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-dark mb-1">地址</h4>
+                                    <p class="text-gray-600">北京市朝阳区</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold text-dark mb-6">社交媒体</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-github"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weixin"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fa fa-weibo"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 联系表单 -->
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <h3 class="text-xl font-bold text-dark mb-6">发送消息</h3>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-dark mb-2">姓名</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 bg-light border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="请输入您的姓名">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-dark mb-2">邮箱</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 bg-light border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="请输入您的邮箱">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-dark mb-2">消息</label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 bg-light border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="请输入您的消息"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-6 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:shadow-xl hover:bg-primary/90 transition-all">
+                            发送消息 <i class="fa fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-12 px-4">
+        <div class="container mx-auto">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-6">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-white">AI产品经理</span>
+                </div>
+                <p class="text-gray-400 mb-6">专注于人工智能产品创新与落地</p>
+                <div class="flex flex-wrap justify-center space-x-6 mb-8">
+                    <a href="#about" class="text-gray-400 hover:text-primary transition-colors mb-2">个人信息</a>
+                    <a href="#experience" class="text-gray-400 hover:text-primary transition-colors mb-2">AI产品案例</a>
+                    <a href="#contact" class="text-gray-400 hover:text-primary transition-colors mb-2">联系我</a>
+                </div>
+                <div class="border-t border-white/10 pt-6 text-center text-gray-500 text-sm">
+                    <p>© 2024 AI产品经理. 保留所有权利.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
